@@ -6,11 +6,11 @@ import { awards } from "@/data/resume";
 export default function Awards() {
   return (
     <Section id="awards" tone="dark" title="Awards &" accent="Recognition">
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="flex flex-wrap justify-center gap-5">
         {awards.map((a) => (
           <div
             key={a.title}
-            className="overflow-hidden rounded-2xl border border-surface-border bg-surface-card"
+            className="w-full overflow-hidden rounded-2xl border border-surface-border bg-surface-card sm:w-[calc(50%-0.625rem)] lg:w-[calc(33.333%-0.835rem)]"
           >
             <ImageSlot src={a.image} alt={a.title} ratio="aspect-video"/>
             <div className="flex gap-3.4 p-5">

@@ -12,13 +12,13 @@ export default function Extracurricular() {
       accent="Activities"
       subtitle="Life beyond engineering: teamwork, music, and student community."
     >
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="flex flex-wrap justify-center gap-5">
         {activities.map((a) => (
           <div
             key={a.org}
-            className="overflow-hidden rounded-2xl border border-surface-border bg-surface"
+            className="w-full overflow-hidden rounded-2xl border border-surface-border bg-surface sm:w-[calc(50%-0.625rem)] lg:w-[calc(28%-0.835rem)]"
           >
-            <ImageSlot src={a.image} alt={a.org} ratio="aspect-[4/3]" />
+            <ImageSlot src={a.image} alt={a.org} ratio="aspect-video" />
             <div className="p-4">
               <span className="flex h-9 w-9 items-center justify-center rounded-full bg-teal-soft text-teal">
                 <Users size={15} />
