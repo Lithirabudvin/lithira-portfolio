@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowDown, ArrowRight, Mail } from "lucide-react";
+import { ArrowDown, ArrowRight, Mail, Download } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "./icons";
 import { profile, summary } from "@/data/resume";
 import AvatarVisual from "./AvatarVisual";
@@ -16,8 +16,12 @@ export default function Hero() {
             {profile.name}
           </h1>
 
+          <span className="mt-3 inline-block rounded-full border border-teal/30 bg-teal-soft px-4 py-1.5 text-sm font-medium text-teal-bright">
+            {profile.role}
+          </span>
+
           <p className="mt-5 max-w-xl text-base leading-relaxed text-ink-dim sm:text-lg">
-            {profile.role} — {profile.tagline}
+            {profile.tagline}
           </p>
 
           <div className="mt-8 rounded-2xl border border-surface-border bg-surface-card p-6">
@@ -43,6 +47,15 @@ export default function Hero() {
             >
               Explore My Work <ArrowRight size={16} />
             </a>
+
+            <a
+              href={profile.resume}
+              download
+              className="inline-flex items-center gap-2 rounded-full border border-surface-border px-6 py-3 text-sm font-semibold text-ink transition-colors hover:border-teal/50 hover:text-teal"
+            >
+              Download CV <Download size={16} />
+            </a>
+
             <a
               href="#contact"
               className="inline-flex items-center gap-2 rounded-full border border-surface-border px-6 py-3 text-sm font-semibold text-ink transition-colors hover:border-teal/50 hover:text-teal"
@@ -61,6 +74,7 @@ export default function Hero() {
             >
               <GithubIcon size={17} />
             </a>
+
             <a
               href={profile.linkedin}
               target="_blank"
@@ -70,6 +84,7 @@ export default function Hero() {
             >
               <LinkedinIcon size={17} />
             </a>
+
             <a
               href={`mailto:${profile.email}`}
               aria-label="Email"

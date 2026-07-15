@@ -20,15 +20,17 @@ export default function About() {
             <h3 className="font-display text-xl font-semibold">My Journey</h3>
           </div>
           <p className="text-sm leading-relaxed text-ink-dim sm:text-base">
-            I&apos;m currently pursuing my B.Sc. Engineering (Hons.) in Electronic and
-            Telecommunication Engineering at the University of Moratuwa, and I work daily as an
-            industrial trainee building firmware, cloud services, and mobile apps for real IoT
-            products — not just prototypes on a breadboard.
+            I&apos;m currently pursuing my B.Sc. Engineering (Hons.) in Electronic and 
+            Telecommunication Engineering at the University of Moratuwa, with a strong interest in firmware engineering,
+            embedded systems, and IoT. Through industrial training and award-winning
+            engineering projects, I've gained hands-on experience developing embedded
+            firmware, integrating sensors, designing cloud-connected systems, and
+            building mobile applications.
           </p>
           <p className="mt-4 text-sm leading-relaxed text-ink-dim sm:text-base">
-            My focus is on shipping the whole stack: sensors and microcontroller firmware, the
-            cloud backend that collects their data, and the mobile app someone actually opens to
-            see it — grounded in solid embedded engineering fundamentals.
+            I enjoy developing complete embedded solutions by combining hardware,
+            firmware, cloud technologies, and AI. My goal is to build reliable,
+            intelligent products that solve practical engineering challenges.
           </p>
         </div>
 
@@ -53,22 +55,25 @@ export default function About() {
           <Trophy size={20} className="text-teal" />
           <h4 className="mt-4 font-display text-lg font-semibold text-ink">Competition Record</h4>
           <p className="mt-2 text-sm leading-relaxed text-ink-dim">
-            {championCount}× national IoT / innovation competition champion, plus a runner-up finish.
+            Winner of multiple national engineering competitions, including two
+            SLIoT Challenge championships and the SPARK Startup Competition.
           </p>
         </div>
         <div className="rounded-2xl border border-surface-border bg-surface-card p-6">
           <Layers size={20} className="text-teal" />
           <h4 className="mt-4 font-display text-lg font-semibold text-ink">Full-Stack IoT</h4>
           <p className="mt-2 text-sm leading-relaxed text-ink-dim">
-            Comfortable across firmware, cloud, and mobile — I take a product from schematic to
-            app store.
+            Experienced across embedded firmware, cloud platforms, and mobile
+            applications, enabling end-to-end IoT product development.
           </p>
         </div>
         <div className="rounded-2xl border border-surface-border bg-surface-card p-6">
           <GraduationCap size={20} className="text-teal" />
           <h4 className="mt-4 font-display text-lg font-semibold text-ink">Industrial Trainee</h4>
           <p className="mt-2 text-sm leading-relaxed text-ink-dim">
-            Currently building OTA and monitoring systems at Magicbits (Pvt) Ltd, Colombo.
+            Completed industrial training at Magicbits (Pvt) Ltd, where I contributed
+            to OTA firmware, embedded monitoring systems, and cloud-connected IoT
+            applications.
           </p>
         </div>
       </div>

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { profile } from "@/data/resume";
+import { Download } from "lucide-react";
 
 const links = [
   { id: "hero", label: "Home" },
@@ -82,6 +83,7 @@ export default function Navbar() {
         >
           {open ? <X size={22} /> : <Menu size={22} />}
         </button>
+        
       </nav>
 
       {open && (

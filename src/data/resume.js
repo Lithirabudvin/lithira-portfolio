@@ -3,7 +3,7 @@ export const profile = {
   photo: "/images/profile.jpg",
   role: "Firmware & Embedded Systems Engineer",
   tagline:
-    "Electronic & Telecommunication Engineering undergraduate at the University of Moratuwa. I write the firmware, wire the sensors, and ship the app that turns a board into a product.",
+    "Passionate about building intelligent embedded systems that combine firmware, electronics, cloud computing, and AI to solve real-world engineering problems.",
   location: "Colombo, Sri Lanka",
   email: "lithirabudvin@gmail.com",
   phone: "+94 77 842 1750",
@@ -11,12 +11,16 @@ export const profile = {
   githubLabel: "github.com/lithirabudvin",
   linkedin: "https://www.linkedin.com/in/lithira-budvin-1a78782ab",
   linkedinLabel: "linkedin.com/in/lithirabudvin",
+    resume: "/resume/Lithira-Budvin-CV.pdf",
 };
+
+
+
 
 export const summary = {
   designator: "U1",
   label: "CORE",
-  text: "Electronic and Telecommunication Engineering undergraduate at the University of Moratuwa with hands-on experience in firmware development, embedded systems, and IoT product development. I design embedded software for ESP32 and STM32 platforms, integrate sensors and communication protocols, implement OTA firmware updates, and build cloud-connected IoT solutions. As an industrial trainee I work daily with Embedded C/C++, ESP-IDF, FreeRTOS, MQTT, and Flutter, and I've delivered award-winning projects — including an AI-enabled smart aquaculture platform — end to end, from schematic to deployed app.",
+  text: "I'm an Electronic and Telecommunication Engineering undergraduate at the University of Moratuwa with a passion for firmware engineering and intelligent embedded systems. My work focuses on designing reliable embedded software for ESP32 and STM32 platforms, integrating sensors and communication protocols, and building connected IoT solutions from firmware to cloud applications. Through industrial training and award-winning engineering projects, I've gained hands-on experience in OTA firmware, real-time embedded systems, machine learning, and mobile application development. I enjoy transforming engineering ideas into practical products that make a real-world impact.",
   interests: [
     "Firmware Development",
     "Embedded Systems",
@@ -60,11 +64,11 @@ export const experience = [
 ];
 
 export const skills = [
-  { label: "Languages", value: "English (Professional), Sinhala (Native)" },
   { label: "Fields", value: "Firmware Development, Embedded Systems, IoT, Machine Learning, Edge AI, Cloud Computing, Mobile Apps, Wireless Comms" },
   { label: "Programming", value: "Embedded C, C++, Dart, MATLAB, Python, JavaScript, MicroPython" },
   { label: "Frameworks", value: "STM32 HAL/LL, FreeRTOS, ESP-IDF, Arduino, Node-RED, Firebase, Flutter, Docker, Google Cloud" },
   { label: "Software", value: "STM32CubeIDE, Altium Designer, SolidWorks, MATLAB, OMNeT++, Cisco Packet Tracer, Wireshark, LTspice" },
+  { label: "Languages", value: "English (Professional), Sinhala (Native)" },
 ];
 
 export const projects = [
@@ -109,8 +113,8 @@ export const projects = [
   {
     name: "Machine Learning for IoT",
     image: "/images/projects/ml-for-iot.png",
-    tag: "Ongoing",
-    period: "Ongoing",
+    tag: "Completed",
+    period: "Aug 2025",
     link: "https://github.com/Lithirabudvin/MLIoT",
     points: [
       "Built an IoT system with ESP32 and HiveMQ to control room fans based on sensor data and time, using a Random Forest model.",
