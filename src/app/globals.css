@@ -1,0 +1,96 @@
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* light / white-green sections (About, Skills, Projects, Extracurricular) */
+  --surface-rgb: 255 255 255;
+  --surface-card: #f6fbf8;
+  --surface-card2: #eaf6ee;
+  --surface-border: #dceee1;
+
+  --teal-rgb: 22 163 74;
+  --teal-bright: #22c55e;
+  --teal-soft: rgba(22, 163, 74, 0.1);
+  --teal-dim: #065f46;
+
+  --ink-rgb: 15 23 42;
+  --ink-dim: #475569;
+  --ink-faint: #94a3b8;
+}
+
+/* Applied to Hero, Experience & Education, Awards, Contact, and Footer for
+   solid black blocks in between the light sections — every component that
+   already uses bg-surface / text-ink / bg-teal-soft etc. re-themes for free. */
+.tone-dark {
+  --surface-rgb: 10 15 13;
+  --surface-card: #121815;
+  --surface-card2: #1a2420;
+  --surface-border: #263329;
+
+  --teal-rgb: 74 222 128;
+  --teal-bright: #86efac;
+  --teal-soft: rgba(74, 222, 128, 0.16);
+  --teal-dim: #bbf7d0;
+
+  --ink-rgb: 248 250 249;
+  --ink-dim: #c7d6cc;
+  --ink-faint: #8fa398;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #ffffff;
+  color: #0f172a;
+}
+
+::selection {
+  background: #16a34a;
+  color: #ffffff;
+}
+
+/* Soft green glow used behind the hero + section accents */
+.glow {
+  background: radial-gradient(circle at 30% 20%, rgba(74, 222, 128, 0.16), transparent 60%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #ffffff;
+}
+::-webkit-scrollbar-thumb {
+  background: #dceee1;
+  border-radius: 6px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #22c55e88;
+}
