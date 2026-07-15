@@ -6,24 +6,22 @@ import { awards } from "@/data/resume";
 export default function Awards() {
   return (
     <Section id="awards" tone="dark" title="Awards &" accent="Recognition">
-      <div className="grid grid-cols-1 gap-8 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {awards.map((a) => (
           <div
             key={a.title}
             className="overflow-hidden rounded-2xl border border-surface-border bg-surface-card"
           >
-            <ImageSlot src={a.image} alt={a.title} ratio="aspect-video" />
-            <div className="flex gap-4 p-6">
-              <span className="flex h-11 w-11 flex-none items-center justify-center rounded-full bg-teal-soft text-teal">
-                <Trophy size={18} />
+            <ImageSlot src={a.image} alt={a.title} ratio="aspect-video"/>
+            <div className="flex gap-3.4 p-5">
+              <span className="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-teal-soft text-teal">
+                <Trophy size={16} />
               </span>
               <div>
-                <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                  <h3 className="font-display text-base font-semibold text-ink">{a.title}</h3>
-                  <span className="text-xs font-medium text-ink-faint">{a.period}</span>
-                </div>
-                <p className="mt-0.5 text-xs text-teal-bright">{a.subtitle}</p>
-                <p className="mt-2 text-sm leading-relaxed text-ink-dim">{a.detail}</p>
+                <h3 className="font-display text-sm font-semibold leading-snug text-ink">{a.title}</h3>
+                <span className="text-[11px] font-medium text-ink-faint">{a.period}</span>
+                <p className="mt-0.5 text-[11px] text-teal-bright">{a.subtitle}</p>
+                <p className="mt-1.5 text-xs leading-relaxed text-ink-dim">{a.detail}</p>
               </div>
             </div>
           </div>

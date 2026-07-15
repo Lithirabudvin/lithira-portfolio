@@ -12,16 +12,16 @@ const iconFor = {
 
 export default function Skills() {
   return (
-    <Section id="skills" tone="tint" title="Skills &" accent="Expertise">
-      <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+    <Section id="skills" tone="dark" title="Skills &" accent="Expertise">
+      <div className="grid grid-cols-2 gap-4 md:grid-cols-5">
         {skills.map((row) => {
           const Icon = iconFor[row.label] || Code2;
           const items = row.value.split(",").map((s) => s.trim());
           return (
             <div key={row.label} className="rounded-2xl border border-surface-border bg-surface p-6">
               <div className="mb-4 flex items-center gap-3">
-                <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-teal-soft text-teal">
-                  <Icon size={20} />
+                <span className="flex h-11 w-8 items-center justify-center rounded-xl bg-teal-soft text-teal">
+                  <Icon size={14} />
                 </span>
                 <h3 className="font-display text-lg font-semibold text-ink">{row.label}</h3>
               </div>

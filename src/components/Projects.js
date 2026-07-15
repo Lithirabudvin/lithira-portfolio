@@ -8,14 +8,33 @@ import { projects } from "@/data/resume";
 
 export default function Projects() {
   const trackRef = useRef(null);
+  const cardRefs = useRef([]);
   const [canLeft, setCanLeft] = useState(false);
   const [canRight, setCanRight] = useState(true);
+  const [activeIndex, setActiveIndex] = useState(0);
 
   const updateArrows = () => {
     const el = trackRef.current;
     if (!el) return;
     setCanLeft(el.scrollLeft > 8);
     setCanRight(el.scrollLeft < el.scrollWidth - el.clientWidth - 8);
+
+    // figure out which card is most centered in view
+    const trackRect = el.getBoundingClientRect();
+    const trackCenter = trackRect.left + trackRect.width / 2;
+    let closest = 0;
+    let closestDist = Infinity;
+    cardRefs.current.forEach((card, i) => {
+      if (!card) return;
+      const rect = card.getBoundingClientRect();
+      const cardCenter = rect.left + rect.width / 2;
+      const dist = Math.abs(cardCenter - trackCenter);
+      if (dist < closestDist) {
+        closestDist = dist;
+        closest = i;
+      }
+    });
+    setActiveIndex(closest);
   };
 
   useEffect(() => {
@@ -36,10 +55,20 @@ export default function Projects() {
     el.scrollBy({ left: dir * el.clientWidth * 0.9, behavior: "smooth" });
   };
 
+  const scrollToIndex = (i) => {
+    const card = cardRefs.current[i];
+    const el = trackRef.current;
+    if (!card || !el) return;
+    el.scrollTo({
+      left: card.offsetLeft - (el.clientWidth - card.clientWidth) / 2,
+      behavior: "smooth",
+    });
+  };
+
   return (
     <Section
       id="projects"
-      tone="light"
+      tone="dark"
       title="Featured"
       accent="Projects"
       subtitle="A showcase of engineering work spanning firmware, IoT platforms, machine learning, and analog circuitry."
@@ -49,14 +78,15 @@ export default function Projects() {
           ref={trackRef}
           className="flex snap-x snap-mandatory gap-6 overflow-x-auto scroll-smooth pb-4 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
-          {projects.map((p) => (
+          {projects.map((p, i) => (
             <article
               key={p.name}
+              ref={(el) => (cardRefs.current[i] = el)}
               className="w-[85%] flex-none snap-start overflow-hidden rounded-2xl border border-surface-border bg-surface-card transition-transform hover:-translate-y-1 sm:w-[55%] lg:w-[calc(33.333%-1.1rem)]"
             >
               <div className="relative">
                 <ImageSlot src={p.image} alt={p.name} ratio="aspect-video" />
-                <span className="absolute left-4 top-4 rounded-full bg-ink/80 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white backdrop-blur">
+                <span className="absolute left-4 top-4 rounded-full bg-black/60 px-3 py-1 text-xs font-semibold uppercase tracking-wide text-teal backdrop-blur">
                   {p.tag}
                 </span>
               </div>
@@ -130,6 +160,21 @@ export default function Projects() {
         >
           <ChevronRight size={18} />
         </button>
+      </div>
+
+      {/* Dot indicators */}
+      <div className="mt-6 flex items-center justify-center gap-2">
+        {projects.map((p, i) => (
+          <button
+            key={p.name}
+            type="button"
+            aria-label={`Go to ${p.name}`}
+            onClick={() => scrollToIndex(i)}
+            className={`h-2 rounded-full transition-all duration-300 ${
+              activeIndex === i ? "w-6 bg-teal" : "w-2 bg-surface-border hover:bg-teal/40"
+            }`}
+          />
+        ))}
       </div>
     </Section>
   );

@@ -8,7 +8,7 @@ export default function About() {
   return (
     <Section
       id="about"
-      tone="light"
+      tone="dark"
       title="About"
       accent="Me"
       subtitle={summary.text}
