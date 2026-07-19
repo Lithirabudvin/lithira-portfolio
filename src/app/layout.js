@@ -1,7 +1,7 @@
 import "./globals.css";
 
 // TODO: replace with your actual Vercel URL (or custom domain once you have one)
-const siteUrl = "https://lithira-portfolio-sand.vercel.app";
+const siteUrl = "https://lithira-portfolio.vercel.app";
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
@@ -25,6 +25,9 @@ export const metadata = {
   robots: {
     index: true,
     follow: true,
+  },
+  verification: {
+    google: "O7H1Pj6UMMtH3Om1k-gWqDcmao8Vx8b0pXfm7AwUf4Y",
   },
 };
 
