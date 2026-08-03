@@ -1,13 +1,18 @@
 import "./globals.css";
 
 // TODO: replace with your actual Vercel URL (or custom domain once you have one)
-const siteUrl = "https://lithira-portfolio.vercel.app";
+const siteUrl = "https://lithira-portfolio-sand.vercel.app";
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
   title: "Lithira Budvin — Firmware & Embedded Systems Engineer",
   description:
     "Portfolio of Lithira Budvin, Electronic & Telecommunication Engineering undergraduate specializing in firmware, embedded systems, and IoT product development.",
+  icons: {
+    icon: "/icon.png",
+    shortcut: "/favicon.ico",
+    apple: "/icon.png",
+  },
   openGraph: {
     title: "Lithira Budvin — Firmware & Embedded Systems Engineer",
     description:
